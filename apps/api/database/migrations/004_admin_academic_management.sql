@@ -1,0 +1,15 @@
+ALTER TABLE departments
+  ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE';
+
+ALTER TABLE semesters
+  ADD COLUMN IF NOT EXISTS academic_year VARCHAR(20),
+  ADD COLUMN IF NOT EXISTS semester_number INTEGER,
+  ADD COLUMN IF NOT EXISTS enrollment_deadline DATE,
+  ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE';
+
+ALTER TABLE semesters ALTER COLUMN academic_year TYPE VARCHAR(100);
+
+UPDATE semesters
+SET academic_year = COALESCE(academic_year, name)
+WHERE academic_year IS NULL;

@@ -1,0 +1,25 @@
+{
+  "name": "unilearn",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-unilearn.ps1",
+    "dev:web": "npm run dev --workspace apps/web",
+    "dev:api": "npm run dev --workspace apps/api",
+    "build:web": "npm run build --workspace apps/web",
+    "lint:web": "npm run lint --workspace apps/web",
+    "test": "npm run build:web",
+    "db:create": "powershell -ExecutionPolicy Bypass -File scripts/create-database.ps1",
+    "db:migrate": "powershell -ExecutionPolicy Bypass -File scripts/migrate-database.ps1",
+    "db:check": "powershell -ExecutionPolicy Bypass -File scripts/check-database.ps1",
+    "admin:create": "powershell -ExecutionPolicy Bypass -File scripts/create-admin.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
